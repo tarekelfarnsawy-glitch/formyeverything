@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fff7f5" />
+  <title>I have feelings for you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { color-scheme: light; font-family: "DM Sans", sans-serif; color: #432a36; background: #fff7f5; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 15% 15%, #ffe6e8 0, transparent 38%), radial-gradient(ellipse at 85% 90%, #f6e5f3 0, transparent 40%), #fffaf8; }
+    .floaties { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+    .floaties span { position: absolute; color: #efb9c4; opacity: .45; animation: drift 8s ease-in-out infinite; }
+    .floaties span:nth-child(1) { top: 13%; left: 14%; font-size: 24px; }
+    .floaties span:nth-child(2) { top: 22%; right: 15%; font-size: 17px; animation-delay: -2s; }
+    .floaties span:nth-child(3) { bottom: 16%; left: 20%; font-size: 19px; animation-delay: -4s; }
+    .floaties span:nth-child(4) { bottom: 20%; right: 18%; font-size: 27px; animation-delay: -1s; }
+    @keyframes drift { 50% { transform: translateY(-13px) rotate(9deg); } }
+    .card { position: relative; width: min(440px, calc(100vw - 36px)); min-height: 430px; padding: 52px 38px 42px; display: flex; flex-direction: column; align-items: center; text-align: center; border: 1px solid rgba(225, 183, 193, .55); border-radius: 28px; background: rgba(255,255,255,.78); box-shadow: 0 24px 80px rgba(115, 66, 82, .12); backdrop-filter: blur(12px); }
+    .mark { width: 55px; height: 55px; display: grid; place-items: center; border-radius: 18px; color: #c76c81; background: #fff0f2; font-size: 24px; margin-bottom: 22px; }
+    .eyebrow { margin: 0 0 12px; color: #b66b7d; font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: clamp(32px, 8vw, 42px); line-height: 1.12; font-weight: 600; letter-spacing: -.035em; }
+    .sub { margin: 13px 0 0; color: #987d88; font-size: 14px; line-height: 1.6; }
+    .form { width: 100%; margin-top: 32px; }
+    input { width: 100%; height: 52px; padding: 0 16px; border: 1px solid #ead6dc; border-radius: 13px; outline: none; background: #fffdfd; color: #432a36; text-align: center; font: 500 15px "DM Sans", sans-serif; letter-spacing: .15em; transition: border-color .2s, box-shadow .2s; }
+    input:focus { border-color: #cf8495; box-shadow: 0 0 0 4px rgba(207,132,149,.12); }
+    input::placeholder { color: #c0abb2; letter-spacing: .04em; }
+    button { border: 0; border-radius: 13px; font: 600 14px "DM Sans", sans-serif; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
+    button:active { transform: scale(.97); }
+    .submit { width: 100%; height: 51px; margin-top: 12px; color: white; background: #c97488; box-shadow: 0 8px 18px rgba(201,116,136,.22); }
+    .submit:hover { background: #b96178; box-shadow: 0 10px 22px rgba(201,116,136,.3); }
+    .error { min-height: 20px; margin: 11px 0 0; color: #bd536b; font-size: 12px; }
+    .question { display: none; width: 100%; }
+    .question h1 { font-size: clamp(37px, 10vw, 48px); }
+    .arabic { margin: 14px 0 0; font-size: 20px; color: #a25d70; font-weight: 600; direction: rtl; }
+    .actions { position: relative; display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; height: 66px; margin-top: 31px; }
+    .yes, .no { min-width: 116px; height: 48px; padding: 0 24px; }
+    .yes { color: white; background: #c97488; box-shadow: 0 8px 18px rgba(201,116,136,.2); }
+    .yes:hover { background: #b96178; transform: translateY(-2px); }
+    .no { color: #957f87; border: 1px solid #eadce0; background: white; }
+    .no:hover { background: #fff8f9; }
+    .answer { display: none; margin: 19px 0 0; color: #a25d70; font-size: 14px; font-weight: 600; animation: pop .35s ease both; }
+    @keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .foot { margin-top: auto; padding-top: 23px; color: #c1aeb5; font-size: 11px; letter-spacing: .04em; }
+    .love-screen { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center; overflow: hidden; background: #100b12; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility .7s ease; padding: clamp(38px, 9vh, 90px) 24px 30px; }
+    .love-screen.show { opacity: 1; visibility: visible; }
+    .love-text { flex: 0 0 auto; margin: 0; color: #ff75b8; font-family: "Playfair Display", Georgia, serif; font-size: clamp(48px, 11vw, 96px); font-weight: 600; letter-spacing: .025em; text-shadow: 0 0 18px rgba(255,117,184,.5), 0 0 60px rgba(255,70,156,.24); opacity: 0; transform: translateY(34vh) scale(.72); }
+    .love-screen.show .love-text { animation: loveRise 2s cubic-bezier(.2,.8,.2,1) forwards; }
+    .writing-space { width: min(620px, 100%); flex: 1 1 auto; min-height: 120px; margin-top: 34px; padding: 17px 19px; resize: none; border: 1px solid rgba(255,117,184,.28); border-radius: 16px; outline: none; background: rgba(255,255,255,.035); color: #ffe7f2; font: 400 16px/1.7 "DM Sans", sans-serif; letter-spacing: normal; text-align: left; opacity: 0; transition: opacity .5s ease; }
+    .writing-space::placeholder { color: rgba(255,220,237,.42); }
+    .writing-space:focus { border-color: rgba(255,117,184,.68); box-shadow: 0 0 0 3px rgba(255,117,184,.08); }
+    .writing-space.visible { opacity: 1; }
+    .write-timer { min-height: 18px; margin: 10px 0 0; color: rgba(255,220,237,.5); font-size: 11px; opacity: 0; transition: opacity .4s ease; }
+    .write-timer.visible { opacity: 1; }
+    @keyframes loveRise { 0% { opacity: 0; transform: translateY(34vh) scale(.72); filter: blur(12px); } 48% { opacity: 1; transform: translateY(34vh) scale(1.06); filter: blur(0); } 72% { transform: translateY(34vh) scale(.98); } 100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+    @media (prefers-reduced-motion: reduce) { .love-screen { transition-duration: .01ms; } .love-screen.show .love-text { animation: none; opacity: 1; transform: none; filter: none; } }
+    .card.open { min-height: 390px; }
+    .card.open .gate { display: none; }
+    .card.open .question { display: block; }
+    @media (max-width: 480px) { .card { padding: 42px 25px 32px; min-height: 410px; } .card.open { min-height: 370px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="floaties" aria-hidden="true"><span>♡</span><span>✦</span><span>♡</span><span>✧</span></div>
+  <section class="love-screen" id="loveScreen" aria-label="I Love You"><h1 class="love-text">I Love You</h1><textarea id="writingSpace" class="writing-space" aria-label="Write your message" readonly>أنا بحبك و مش بحبك بس أنا بحبك اوي في يوم الخميس أنا جيت من القاهرة مش عشان الجامعة وحشتني ده كان انتي و كنت بفضل قدامك لابس النظاره مش عشان الشمس عشان كنت مركز مع عيونك الي بتخفف عليا هموم كتير يمكن الموضوع جه فاجأه بس أنا مستني و معاكي و مش هسيبك عايز اقولك أن أنا فكرت و فكرت كتير كمان و مش هندم علي قراري كفايه الحلم الي اتفضحت بيه 😂 بس مش مهم عندي أي حاجة المهم انتي عندي تكوني موجودة جنبي و معايا و عايز اقولك ان لما قولتلك بدعي علي نفسي أنا كنت بدعي تبقي نصيبي و عمري الي جي أنا بجد و أنا بجد بحبك اوييييي و بدعي ربنا تكوني جنبي طول العمر يا أجمل ما في حياتي انتي ♥️ و وعد هفضل أحبك لآخر نفس فيا و عمري ما هبعد عنك يا روح قلبي ♥️♥️💕</textarea><p class="write-timer" id="writeTimer" aria-live="polite"></p></section>
+  <main class="card" id="card">
+    <section class="gate" aria-labelledby="title">
+      <div class="mark" aria-hidden="true">♡</div>
+      <p class="eyebrow">انا بحبك</p>
+      <h1 id="title">الي اجمل حاجه في حياتي</h1>
+      <p class="sub">الباسورد عيد ميلادك</p>
+      <form class="form" id="passwordForm">
+        <input id="password" type="password" inputmode="numeric" autocomplete="off" placeholder="Enter password" aria-label="Password" />
+        <button class="submit" type="submit">Open my heart&nbsp; →</button>
+        <p class="error" id="error" aria-live="polite"></p>
+      </form>
+    </section>
+    <section class="question" aria-labelledby="questionTitle">
+      <div class="mark" aria-hidden="true">♡</div>
+      <p class="eyebrow">مشاعري مبعرفش اقولها صراحة بس/p>
+      <h1 id="questionTitle">انا بحبك لدرجه ان بجيلك مخصوص</h1>
+      <p class="arabic" lang="ar">ممكن تعتبريه جنان</p>
+      <div class="actions" id="actions">
+        <button class="yes" id="yes" type="button">Yes ♡</button>
+        <button class="no" id="no" type="button">No</button>
+      </div>
+      <p class="answer" id="answer" aria-live="polite">Yay! You just made my whole day ♡</p>
+    </section>
+    <div class="foot">نور عيني ♡</div>
+  </main>
+  <script>
+    const form = document.getElementById('passwordForm');
+    const password = document.getElementById('password');
+    const error = document.getElementById('error');
+    const card = document.getElementById('card');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (password.value === '2108') {
+        const loveScreen = document.getElementById('loveScreen');
+        const writingSpace = document.getElementById('writingSpace');
+        const writeTimer = document.getElementById('writeTimer');
+        loveScreen.classList.add('show');
+        window.setTimeout(() => {
+          writingSpace.classList.add('visible');
+          writeTimer.classList.add('visible');
+          writingSpace.focus();
+          let secondsLeft = 10;
+          writeTimer.textContent = `وقت الكتابة: ${secondsLeft} ثواني`;
+          const countdown = window.setInterval(() => {
+            secondsLeft -= 1;
+            if (secondsLeft > 0) writeTimer.textContent = `وقت الكتابة: ${secondsLeft} ثواني`;
+            else {
+              window.clearInterval(countdown);
+              writeTimer.textContent = 'عدّل الرسالة براحتك ♡';
+            }
+          }, 1000);
+        }, 1900);
+        error.textContent = '';
+      } else {
+        error.textContent = 'That password doesn’t look right. Try again ♡';
+        password.select();
+      }
+    });
+    const no = document.getElementById('no');
+    const actions = document.getElementById('actions');
+    let dodgeCount = 0;
+    function dodgeNo() {
+      const bounds = actions.getBoundingClientRect();
+      const button = no.getBoundingClientRect();
+      const maxX = Math.max(0, bounds.width - button.width);
+      const maxY = Math.max(0, bounds.height - button.height);
+      const current = no.style.position === 'absolute';
+      let x, y;
+      do {
+        x = Math.random() * maxX;
+        y = Math.random() * maxY;
+      } while (current && Math.abs(x - parseFloat(no.style.left || 0)) < 24 && Math.abs(y - parseFloat(no.style.top || 0)) < 20);
+      no.style.position = 'absolute';
+      no.style.left = `${x}px`;
+      no.style.top = `${y}px`;
+      no.style.transition = 'left .18s ease, top .18s ease';
+      dodgeCount++;
+      if (dodgeCount === 1) no.textContent = 'No? 🙈';
+    }
+    no.addEventListener('pointerenter', dodgeNo);
+    no.addEventListener('focus', dodgeNo);
+    no.addEventListener('click', dodgeNo);
+    document.getElementById('yes').addEventListener('click', () => {
+      document.getElementById('answer').style.display = 'block';
+      no.style.display = 'none';
+      document.getElementById('yes').textContent = 'Yes! ♡';
+    });
+  </script>
+</body>
+</html>
